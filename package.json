@@ -1,0 +1,145 @@
+{
+  "name": "code-guardian",
+  "displayName": "Code Guardian",
+  "description": "Multi-language code quality, security and vulnerability analysis with a premium dashboard, live scoring, and a Git pre-commit quality gate.",
+  "version": "1.0.0",
+  "publisher": "code-guardian",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "semgrep",
+    "sonar",
+    "code quality",
+    "vulnerability",
+    "pre-commit"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeGuardian.runFullScan",
+        "title": "Code Guardian: Run Full Scan",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "codeGuardian.openDashboard",
+        "title": "Code Guardian: Open Dashboard",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "codeGuardian.toggleAutoScan",
+        "title": "Code Guardian: Toggle Auto-scan on Save"
+      },
+      {
+        "command": "codeGuardian.setThreshold",
+        "title": "Code Guardian: Set Score Threshold"
+      },
+      {
+        "command": "codeGuardian.installHook",
+        "title": "Code Guardian: Install/Update Pre-commit Hook"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "codeGuardian.runFullScan"
+        },
+        {
+          "command": "codeGuardian.openDashboard"
+        },
+        {
+          "command": "codeGuardian.toggleAutoScan"
+        },
+        {
+          "command": "codeGuardian.setThreshold"
+        },
+        {
+          "command": "codeGuardian.installHook"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Guardian",
+      "properties": {
+        "codeGuardian.scoreThreshold": {
+          "type": "number",
+          "default": 80,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum quality score (0-100) required to pass the quality gate. Commits are blocked below this score."
+        },
+        "codeGuardian.blockOnCritical": {
+          "type": "boolean",
+          "default": true,
+          "description": "Always fail the quality gate (and block commits) if any CRITICAL severity finding exists, regardless of score."
+        },
+        "codeGuardian.autoScanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run a scan of the current file whenever it is saved."
+        },
+        "codeGuardian.semgrepPath": {
+          "type": "string",
+          "default": "semgrep",
+          "description": "Path to the Semgrep executable. Defaults to 'semgrep' on PATH."
+        },
+        "codeGuardian.semgrepConfig": {
+          "type": "string",
+          "default": "auto",
+          "description": "Semgrep --config value. Use 'auto' for automatic registry rule selection, or a path/ruleset id (e.g. 'p/security-audit')."
+        },
+        "codeGuardian.useSonarScanner": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also run SonarScanner (sonar-scanner CLI) and merge its issues into the report. Requires a configured sonar-project.properties file and a reachable SonarQube/SonarCloud server."
+        },
+        "codeGuardian.sonarScannerPath": {
+          "type": "string",
+          "default": "sonar-scanner",
+          "description": "Path to the sonar-scanner executable."
+        },
+        "codeGuardian.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/out/**",
+            "**/build/**",
+            "**/.git/**"
+          ],
+          "description": "Glob patterns to exclude from analysis."
+        },
+        "codeGuardian.scanTimeoutSeconds": {
+          "type": "number",
+          "default": 180,
+          "description": "Maximum time in seconds to allow a scan to run before it is aborted."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
